@@ -8,10 +8,16 @@ A Claude Code mod that gives the default subagents and background tasks (Explore
 
 - **Band above the prompt**: one pixel crab per agent, walking while it works, and a twinkling dithered progress bar ("2 running · 1/3"). It turns green with "Done" when the batch finishes. `×N` opens the panel, `✕` hides the band. With nothing running, it shrinks to a small `🦀 Subagents` button.
 - **Subagents panel**: one row per run with type, model, a background or workflow tag, context fill, tokens and run time. Running rows pulse; finished ones get a check.
-- **Random crabs**: each run rolls its own costume (astronaut, detective, engineer, chef, racer, pirate or plain), accent color and shell color.
+- **Random crabs**: each run rolls its own costume (21 of them, each with its own animated prop), accent color and shell color.
 - **Session rail rows**: in the desktop app's Background tasks, each subagent shows as `🦀<prop> description  type · ▰▰▱▱▱ tokens · time`.
 
 `savvy-*` agents are left to [savvy-progress](https://github.com/johnnyvizz/claude-kit/tree/main/plugins/savvy-progress), so nothing is drawn twice.
+
+## The crabs
+
+<img src="docs/crab-sheet.svg" alt="All 21 crab costumes walking: astronaut, detective, engineer, chef, racer, pirate, wizard, ninja, robot, painter, DJ, knight, samurai, viking, cowboy, space marine, miner, vampire, alchemist, ghost buddy and plain, with the shell and accent palettes">
+
+Astronaut, detective, engineer, chef, racer, pirate, wizard, ninja, robot, painter, DJ, knight, samurai, viking, cowboy, space marine, miner, vampire, alchemist, ghost buddy and plain. `/bg-agents crabs` opens this sheet in Claude Code; `/bg-agents crabs export` saves it as `crab-sheet.svg` in the session's folder.
 
 ## Opening the panel
 

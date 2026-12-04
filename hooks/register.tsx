@@ -26,7 +26,37 @@ const isSavvy = (type: string): boolean => type.replace(/^[^:]*:/, '').startsWit
 // A random look per run: costume, accent and shell color, rolled once at spawn
 // and stored with the run so it stays the same across redraws and reloads.
 
-const COSTUME_NAMES = ['fable', 'heavy', 'careful', 'medium', 'light', 'explore', 'other']
+const COSTUME_NAMES = [
+  'fable', 'heavy', 'careful', 'medium', 'light', 'explore',
+  'wizard', 'ninja', 'robot', 'painter', 'dj', 'knight',
+  'samurai', 'viking', 'cowboy', 'marine', 'miner', 'vampire', 'alchemist', 'ghost',
+  'other',
+]
+
+// What each costume is called on the design sheet.
+const COSTUME_TITLES: Record<string, string> = {
+  fable: 'Astronaut',
+  heavy: 'Detective',
+  careful: 'Engineer',
+  medium: 'Chef',
+  light: 'Racer',
+  explore: 'Pirate',
+  wizard: 'Wizard',
+  ninja: 'Ninja',
+  robot: 'Robot',
+  painter: 'Painter',
+  dj: 'DJ',
+  knight: 'Knight',
+  samurai: 'Samurai',
+  viking: 'Viking',
+  cowboy: 'Cowboy',
+  marine: 'Space marine',
+  miner: 'Miner',
+  vampire: 'Vampire',
+  alchemist: 'Alchemist',
+  ghost: 'Ghost buddy',
+  other: 'Plain',
+}
 const ACCENTS = ['#7F77DD', '#D85A30', '#BA7517', '#378ADD', '#1D9E75', '#C2408A', '#2E9EA8', '#8A6E3B']
 const SHELLS = ['#D97757', '#E0705F', '#E8A27C', '#C25E3F', '#D9787F', '#D98A3F', '#CC6E4E']
 
@@ -144,6 +174,31 @@ const CRAB_CSS = `<style>
 @keyframes wave{50%{transform:skewY(-12deg) scaleX(.85)}}
 .c-explore.run .it{transform-origin:50% 100%;animation:fence .5s ease-in-out infinite}
 @keyframes fence{50%{transform:rotate(25deg)}}
+.c-wizard.run .it{transform-origin:0 100%;animation:twist .5s ease-in-out infinite}
+.c-wizard.run .spark{animation:blink .5s steps(1) infinite}
+.c-ninja.run .tail{transform-origin:100% 50%;animation:wave .25s steps(1) infinite}
+.c-ninja.run .spin{transform-origin:50% 50%;animation:spin .5s steps(4) infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.c-robot.run .ant{animation:blink 1s steps(1) infinite}
+.c-robot.run .scan{animation:sweep 1s steps(5) infinite}
+.c-robot.run .blk{animation:blink .5s steps(1) infinite}
+@keyframes sweep{to{transform:translateX(10px)}}
+.c-painter.run .it{animation:dab .5s ease-in-out infinite}
+@keyframes dab{50%{transform:translate(-2px,2px)}}
+.c-dj.run .bd{animation-duration:.25s}
+.c-dj.run .note{animation:rise 1s linear infinite}.c-dj.run .note2{animation:rise 1s linear infinite -.5s}
+@keyframes rise{from{transform:translateY(2px);opacity:1}to{transform:translateY(-4px);opacity:0}}
+.c-knight.run .it{transform-origin:50% 100%;animation:fence .5s ease-in-out infinite}
+.c-samurai.run .it{transform-origin:0 100%;animation:twist .5s ease-in-out infinite}.c-samurai.run .flash{animation:blink .5s steps(1) infinite}
+.c-viking.run .shield{animation:bash .5s steps(1) infinite}
+@keyframes bash{50%{transform:translateX(-1px)}}
+.c-cowboy.run .spin{transform-origin:50% 50%;animation:spin 1s steps(4) infinite}
+.c-marine.run .flash{animation:blink .25s steps(1) infinite}
+.c-miner.run .it{transform-origin:100% 100%;animation:twist .5s ease-in-out infinite}.c-miner.run .beam{animation:blink 1.5s steps(1) infinite}
+.c-vampire.run .cape{transform-origin:50% 100%;animation:flap .5s steps(1) infinite}
+@keyframes flap{50%{transform:scaleY(1.3)}}
+.c-alchemist.run .bub{animation:rise 1s linear infinite}.c-alchemist.run .bub2{animation:rise 1s linear infinite -.5s}
+.c-ghost.run .ghost{animation:float 1s ease-in-out infinite}
 @media (prefers-reduced-motion: reduce){.run,.run g{animation:none!important}}
 </style>`
 
@@ -184,6 +239,111 @@ const COSTUMES: Record<string, (f: Fill, t: string) => void> = {
     stamp(f, 5, 3, ['.kk..............kk.', '.kkk....kkkk....kkk.', '..kkkkkkkwwkkkkkkk..', '..kkkkkkkkkkkkkkkk..', '.gggggggggggggggggg.'], { k: '#55514C', w: '#F8F6F1', g: '#F5C542' })
     f(7, 11, 11, 1, INK); f(18, 11, 4, 3, INK)
     f(27, 6, 1, 9, '#C9CCD2', 'it'); f(26, 15, 3, 1, '#7A4A26', 'it')
+  },
+  // Wizard: a starry pointed hat; the wand waves and its spark blinks.
+  wizard: (f, t) => {
+    crabBody(f, -4, 'it')
+    stamp(f, 6, 1, ['........tt........', '.......tttt.......', '......ttsttt......', '.....tttttttt.....', '....tttttttttt....', '...ttttttsttttt...', '..tttttttttttttt..', '.tttttttttttttttt.', 'dddddddddddddddddd'], { t, s: '#F5C542', d: '#3B2F5C' })
+    f(27, 4, 1, 7, '#7A4A26', 'it')
+    stamp(f, 26, 1, ['.y.', 'yyy', '.y.'], { y: '#F5C542' }, 'spark')
+  },
+  // Ninja: a headband whose tails flutter; the shuriken spins.
+  ninja: (f, t) => {
+    crabBody(f, -4)
+    // Slate hood (light enough to read on a dark background), wide headband, eyes left clear.
+    stamp(f, 6, 4, ['.....hhhhhhhh.....', '...hhllhhhhhhhhh..', '..hhlhhhhhhhhhhhh.', '.hhhhhhhhhhhhhhhhh', 'aaaaaaaaaaaaaaaaaa', 'aaaaaaaaaaaaaaaaaa', '.hhhhhhhhhhhhhhhh.'], { h: '#5B6B93', l: '#8592B8', a: t })
+    stamp(f, 1, 7, ['tt...', '.ttt.', '..ttt'], { t }, 'tail')
+    stamp(f, 24, 2, ['..g..', '.ggg.', 'ggkgg', '.ggg.', '..g..'], { g: '#AEB3BB', k: INK }, 'spin')
+  },
+  // Robot: an antenna that blinks, a visor with a sweeping light, a chest panel.
+  robot: (f, t) => {
+    crabBody(f)
+    f(14, 5, 2, 5, '#8E929A'); f(13, 3, 4, 2, t, 'ant')
+    f(8, 11, 14, 3, '#2B2F36')
+    f(9, 12, 2, 1, t, 'scan')
+    f(12, 17, 6, 3, '#8E929A'); f(13, 18, 1, 1, '#F5C542', 'blk'); f(16, 18, 1, 1, t)
+  },
+  // Painter: a beret, a palette in one claw, a brush that dabs in the other.
+  painter: (f, t) => {
+    crabBody(f, -4, 'it')
+    stamp(f, 7, 5, ['.......n......', '..bbbbbbbbbb..', '.bbbbbbbbbbbbb', 'bbbbbbbbbbbbbb'], { b: t, n: t })
+    f(27, 3, 1, 8, '#7A4A26', 'it'); f(26, 1, 3, 2, '#C2408A', 'it')
+    stamp(f, 0, 18, ['.pppp.', 'pprpbp', 'ppgpyp', '.ppp..'], { p: '#E8D5B0', r: '#D0453F', b: '#378ADD', g: '#1D9E75', y: '#F5C542' })
+  },
+  // DJ: headphones; bobs at double pace while notes float up.
+  dj: (f, t) => {
+    crabBody(f)
+    stamp(f, 6, 5, ['....kkkkkkkkkk....', '..kk..........kk..', '.k..............k.'], { k: '#8E929A' })
+    f(5, 8, 3, 5, t); f(22, 8, 3, 5, t)
+    stamp(f, 26, 2, ['.tt', '.t.', 'tt.'], { t }, 'note')
+    stamp(f, 1, 4, ['.tt', '.t.', 'tt.'], { t }, 'note2')
+  },
+  // Knight: a plumed helmet and a shield; the sword swings.
+  knight: (f, t) => {
+    crabBody(f, -4, 'it')
+    stamp(f, 6, 3, ['........pp........', '.......pppp.......', '....ssssssssss....', '...shssssssssss...', '..shssssssssssss..', '..ssssssssssssss..', '..ssssssssssssss..'], { p: t, s: '#C9CCD2', h: '#E6E8EE' })
+    f(26, 0, 1, 9, '#E6E8EE', 'it'); f(24, 9, 5, 1, '#F5C542', 'it'); f(26, 10, 1, 2, '#7A4A26', 'it')
+    stamp(f, 0, 13, ['.aaa.', 'aayaa', 'ayyya', 'aayaa', '.aaa.', '..a..'], { a: t, y: '#F5C542' })
+  },
+  // Samurai: a kabuto with a gold crest; the katana swings and flashes.
+  samurai: (f, t) => {
+    crabBody(f, -4, 'it')
+    stamp(f, 6, 1, ['.g..............g.', '..g............g..', '...g....rr....g...', '....gggrrrrggg....', '...rrrrrrrrrrrr...', '..rrrrrrrrrrrrrr..', '.rrrrrrrrrrrrrrrr.', 'dddddddddddddddddd', 'dd..............dd'], { g: '#F5C542', r: t, d: '#5A2A2A' })
+    f(27, 1, 1, 9, '#E6E8EE', 'it'); f(26, 10, 3, 1, '#F5C542', 'it'); f(27, 11, 1, 2, '#7A4A26', 'it')
+    f(27, 0, 1, 1, '#FFFFFF', 'flash'); f(26, 1, 1, 1, '#FFFFFF', 'flash')
+  },
+  // Viking: a horned helmet, braids, a round shield that bashes.
+  viking: (f, t) => {
+    crabBody(f)
+    stamp(f, 5, 3, ['h..................h', 'hh................hh', '.hh...ssssssss...hh.', '..hhssssssssssssshh.', '...ssssssssssssss...', '...sslsssssssssss...', '..bbbbbbbbbbbbbbbb..'], { h: '#EFE6CF', s: '#AEB3BB', l: '#D8DBE0', b: '#7A4A26' })
+    f(6, 10, 1, 5, '#E39A3F'); f(23, 10, 1, 4, '#E39A3F')
+    stamp(f, 0, 12, ['.aaaa.', 'aabbaa', 'abyyba', 'abyyba', 'aabbaa', '.aaaa.'], { a: t, b: '#7A4A26', y: '#F5C542' }, 'shield')
+  },
+  // Cowboy: a wide-brim hat, a bandana, a lasso that spins overhead.
+  cowboy: (f, t) => {
+    crabBody(f, -4)
+    stamp(f, 4, 3, ['.......bbbbbbbb.......', '......bbbbbbbbbb......', '......bbbbbbbbbb......', '......tttttttttt......', 'bbbbbbbbbbbbbbbbbbbbbb', '.bbbbbbbbbbbbbbbbbbbb.'], { b: '#A0693A', t })
+    f(8, 15, 14, 2, t); f(14, 17, 2, 1, t)
+    stamp(f, 22, 0, ['.rrrr.', 'r....r', 'r....r', '.rrrr.'], { r: '#D9B77A' }, 'spin')
+    f(25, 4, 1, 6, '#D9B77A')
+  },
+  // Space marine: an armored helmet with a glowing visor; the blaster flashes.
+  marine: (f, t) => {
+    crabBody(f)
+    stamp(f, 5, 3, ['....aaaaaaaaaaaa....', '..aaaaaaaaaaaaaaaa..', '.aaaaaaaaaaaaaaaaaa.', '.aaavvvvvvvvvvvvaaa.', '.aaavvwvvvvvvvvvaaa.', '.aaaaaaaaaaaaaaaaaa.', '..dddddddddddddddd..'], { a: t, v: '#F5A623', w: '#FFE2A8', d: '#6B6F78' })
+    f(5, 10, 3, 3, t); f(22, 10, 3, 3, t)
+    f(24, 13, 5, 2, '#6B6F78'); f(25, 15, 1, 2, '#6B6F78')
+    f(29, 12, 1, 4, '#F5C542', 'flash')
+  },
+  // Miner: a helmet with a flickering headlamp; the pickaxe swings.
+  miner: (f, t) => {
+    crabBody(f, -4, 'it')
+    stamp(f, 10, 0, ['..yyyyyy..', '...yyyy...', '....yy....'], { y: 'rgba(255,243,176,.55)' }, 'beam')
+    stamp(f, 6, 3, ['.....oooooooo.....', '...oooooooooooo...', '..ooooooolloooooo.', '..ooooooolloooooo.', '.ooooooooooooooooo', 'dddddddddddddddddd'], { o: t, l: '#FFF3B0', d: '#5A3519' })
+    f(27, 3, 1, 8, '#7A4A26', 'it')
+    stamp(f, 23, 1, ['.sssss.', 's.....s'], { s: '#AEB3BB' }, 'it')
+  },
+  // Vampire: slicked hair with a widow's peak, a red-lined cape whose collar flaps.
+  vampire: (f, t) => {
+    f(3, 9, 4, 13, t); f(23, 9, 4, 13, t)
+    crabBody(f)
+    stamp(f, 7, 6, ['...hhhhhhhhhh...', '.hhhhhllhhhhhhh.', 'hhhhhhhhhhhhhhhh', 'hhhhhhhhhhhhhhhh', '.......hh.......'], { h: '#4A4266', l: '#7A719E' })
+    f(12, 16, 1, 1, '#FFFFFF'); f(17, 16, 1, 1, '#FFFFFF')
+    stamp(f, 3, 5, ['c..', 'cc.', 'ccc', 'ccc'], { c: '#4A4266' }, 'cape')
+    stamp(f, 24, 5, ['..c', '.cc', 'ccc', 'ccc'], { c: '#4A4266' }, 'cape')
+  },
+  // Alchemist: goggles up on the forehead, a bubbling flask held high.
+  alchemist: (f, t) => {
+    crabBody(f, -4)
+    f(7, 9, 16, 1, '#7A4A26')
+    stamp(f, 8, 6, ['bbbb...bbbb', 'bggb...bggb', 'bbbb...bbbb'].map(r => r.padEnd(11, '.')), { b: '#7A4A26', g: 'rgba(169,214,245,.9)' })
+    stamp(f, 23, 3, ['..gg..', '..gg..', '.gggg.', 'gllllg', 'gllllg', '.gggg.'], { g: '#C9CCD2', l: t })
+    f(25, 1, 1, 1, t, 'bub'); f(26, 0, 1, 1, t, 'bub2')
+  },
+  // Ghost buddy: a plain crab with a little ghost friend floating beside it.
+  ghost: (f, t) => {
+    crabBody(f)
+    stamp(f, 22, 0, ['..ggg..', '.ggggg.', 'gwkgwkg', 'ggggggg', 'ggggggg', 'g.g.g.g'], { g: t, w: '#FFFFFF', k: INK }, 'ghost')
   },
   other: f => crabBody(f),
 }
@@ -335,6 +495,46 @@ ${statusMark(W - 8, 16, r.status, look.color)}
   )
 }
 
+// ---------------------------------------------------------------------------
+// Design sheet: every costume walking, then the shell and accent palettes.
+
+const SHEET = 'crab-sheet'
+// The accent each costume shows on the sheet.
+const SHEET_ACCENT: Record<string, string> = {
+  fable: '#7F77DD', heavy: '#D85A30', careful: '#BA7517', medium: '#378ADD', light: '#1D9E75', explore: '#55514C',
+  wizard: '#7F77DD', ninja: '#D0453F', robot: '#2E9EA8', painter: '#C2408A', dj: '#378ADD', knight: '#1D9E75',
+  samurai: '#C23A3A', viking: '#8A6E3B', cowboy: '#D0453F', marine: '#4F7F4A', miner: '#E07B39', vampire: '#B0243A', alchemist: '#2E9EA8', ghost: '#8FB8F0',
+  other: '#888780',
+}
+
+const sheetSvg = (W: number): { source: string; height: number } => {
+  const cellW = 92
+  const cellH = 92
+  const cols = Math.max(1, Math.floor(W / cellW))
+  const rows = Math.ceil(COSTUME_NAMES.length / cols)
+  const gridH = rows * cellH
+  const swatchY = gridH + 14
+  const height = swatchY + 64
+  const cells = COSTUME_NAMES.map((name, i) => {
+    const x = (i % cols) * cellW
+    const y = Math.floor(i / cols) * cellH
+    const look: Look = { costume: name, color: SHEET_ACCENT[name] ?? '#888780', body: CLAY }
+    return `<rect class="tile" x="${x + 2}" y="${y + 2}" width="${cellW - 4}" height="${cellH - 4}" rx="10"/>
+${crab(x + (cellW - 30 * 1.9) / 2, y + 8, look, true, 1.9)}
+<text class="t" x="${x + cellW / 2}" y="${y + cellH - 10}" text-anchor="middle" font-family="${FONT}" font-size="11.5" font-weight="600">${xml(COSTUME_TITLES[name] ?? name)}</text>`
+  })
+  const swatches = (label: string, colors: readonly string[], y: number) =>
+    `<text class="s" x="0" y="${y + 12}" font-family="${FONT}" font-size="11">${label}</text>` +
+    colors.map((c, i) => `<rect x="${56 + i * 20}" y="${y + 1}" width="16" height="16" rx="4" fill="${c}"/>`).join('')
+  const source = svg(W, height, `${cells.join('')}${swatches('Shells', SHELLS, swatchY)}${swatches('Accents', ACCENTS, swatchY + 26)}`)
+  return { source, height }
+}
+
+async function openSheet($: EngineInterface): Promise<string> {
+  const opened = await $.ui.open({ id: SHEET, title: 'Crab designs' })
+  return opened.isPlaced ? `Crab designs opened: ${COSTUME_NAMES.length} costumes.` : `Crab designs not placed: ${opened.reason}`
+}
+
 const bar = (pct: number, width: number): string => {
   const filled = Math.round((width * pct) / 100)
   return '█'.repeat(filled) + '░'.repeat(Math.max(0, width - filled))
@@ -342,7 +542,28 @@ const bar = (pct: number, width: number): string => {
 const GLYPH: Record<string, string> = { running: '●', done: '✓', failed: '✗' }
 
 // The costume's prop, for places that draw text only (the session rail).
-const PROP_EMOJI: Record<string, string> = { fable: '🚀', heavy: '🔍', careful: '🔧', medium: '🍳', light: '🏁', explore: '🏴‍☠️' }
+const PROP_EMOJI: Record<string, string> = {
+  fable: '🚀',
+  heavy: '🔍',
+  careful: '🔧',
+  medium: '🍳',
+  light: '🏁',
+  explore: '🏴‍☠️',
+  wizard: '🪄',
+  ninja: '🥷',
+  robot: '🤖',
+  painter: '🎨',
+  dj: '🎧',
+  knight: '🗡️',
+  samurai: '🏯',
+  viking: '🪓',
+  cowboy: '🤠',
+  marine: '🪖',
+  miner: '⛏️',
+  vampire: '🦇',
+  alchemist: '⚗️',
+  ghost: '👻',
+}
 
 const bar5 = (pct: number): string => {
   const n = Math.max(1, Math.round(pct / 20))
@@ -375,7 +596,7 @@ export const register: Register = on => {
     const started = await next(e)
     // The Session panel was removed; close one left open from before.
     if ((await $.ui.panes()).some(p => p.id === 'session-rail')) await $.ui.close({ id: 'session-rail' })
-    await $.command.register({ name: 'bg-agents', description: 'Show or hide the animated panel of default subagents and background tasks; "widget" opens it minimized, to drag into the session rail' })
+    await $.command.register({ name: 'bg-agents', description: 'Show or hide the animated panel of default subagents and background tasks; "widget" opens it minimized, to drag into the session rail; "crabs" shows the crab designs' })
     $.clock.every(1000, () => {
       void (async () => {
         const list = await read($, runs)
@@ -406,7 +627,15 @@ export const register: Register = on => {
   })
 
   on('command.run', { command: 'bg-agents' }, async ($, e) => {
-    if (e.args.trim().toLowerCase() !== 'widget') return { text: await togglePane($) }
+    const arg = e.args.trim().toLowerCase()
+    if (arg === 'crabs' || arg === 'crab') return { text: await openSheet($) }
+    if (arg === 'crabs export') {
+      // The sheet as one animated SVG file, for a README or a design doc.
+      const path = `${(await $.session.cwd()).replace(/[\\/]+$/, '')}/crab-sheet.svg`
+      await $.fs.write(path, sheetSvg(560).source)
+      return { text: `Crab design sheet written to ${path}` }
+    }
+    if (arg !== 'widget') return { text: await togglePane($) }
     // Reopen minimized: a request the desktop may ignore; the person drags it into the rail.
     if ((await $.ui.panes()).some(p => p.id === PANE)) await $.ui.close({ id: PANE })
     const at = await $.clock.now()
@@ -584,6 +813,26 @@ export const register: Register = on => {
         <Text bold>{running ? `${running} running · ${done}/${batch.length}` : 'Done'}</Text>
         {crewButton}
         {dismiss}
+      </Box>
+    )
+  })
+
+  on('ui.render', { component: 'Pane', requestId: SHEET }, async ($, e) => {
+    const ui = $.ui.resolve(e)
+    const { Box, Text } = ui
+    if ('Svg' in ui) {
+      const { Svg } = ui
+      const W = Math.max(200, Math.min(900, (e.props.bodyColumns || 40) * 8 - 8))
+      const sheet = sheetSvg(W)
+      return <Svg source={sheet.source} alt={`${COSTUME_NAMES.length} crab costumes, walking`} width={W} height={sheet.height} />
+    }
+    return (
+      <Box flexDirection="column">
+        {COSTUME_NAMES.map(n => (
+          <Text key={n}>
+            🦀{PROP_EMOJI[n] ?? ''} {COSTUME_TITLES[n] ?? n}
+          </Text>
+        ))}
       </Box>
     )
   })
