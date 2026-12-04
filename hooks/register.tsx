@@ -12,6 +12,7 @@ const band = atom({ plugin: 'bg-agents-ui', key: 'band' } as const, { batchStart
 const now = atom({ plugin: 'bg-agents-ui', key: 'now' } as const, 0)
 
 const PANE = 'bg-agents'
+const BATCH_GRACE_MS = 3000
 const ACCENT = '#5aa9e6'
 const DONE = '#5fbf8f'
 const CLAY = '#D97757'
@@ -654,8 +655,10 @@ export const register: Register = on => {
 
     const at = await $.clock.now()
     const prev = await read($, runs)
-    // A new batch starts when nothing of ours is running.
-    if (!prev.some(r => r.status === 'running')) await update($, band, () => ({ batchStart: at, isHidden: false }))
+    // A new batch starts when nothing of ours is running. It reaches back a few
+    // seconds so agents spawned together (each seeing "nothing running" before
+    // the others are stored) all land in the same batch.
+    if (!prev.some(r => r.status === 'running')) await update($, band, () => ({ batchStart: at - BATCH_GRACE_MS, isHidden: false }))
     else await update($, band, b => ({ ...b, isHidden: false }))
 
     const run: Run = {
