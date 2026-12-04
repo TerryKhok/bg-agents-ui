@@ -35,4 +35,4 @@ In the desktop app, where `/plugin` does not run: click + next to the prompt box
 
 ## Credits
 
-The pixel crab sprites and the drawing style are adapted from savvy-progress by johnnyvizz (MIT). See [LICENSE](LICENSE).
+The pixel crab sprites and the drawing style are adapted from [savvy-progress](https://github.com/johnnyvizz/claude-kit/tree/main/plugins/savvy-progress) by [johnnyvizz](https://github.com/johnnyvizz) (MIT), part of [claude-kit](https://github.com/johnnyvizz/claude-kit). See [LICENSE](LICENSE).
