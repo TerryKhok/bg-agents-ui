@@ -1,0 +1,5 @@
+{
+  "name": "bg-agents-ui",
+  "owner": { "name": "TerryKhok" },
+  "plugins": [{ "name": "bg-agents-ui", "source": "./" }]
+}

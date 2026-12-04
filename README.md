@@ -1,0 +1,38 @@
+# bg-agents-ui
+
+A Claude Code mod that gives the default subagents and background tasks (Explore, Plan, general-purpose, forks, workflow agents...) a live, animated UI.
+
+- **Band above the prompt**: one pixel crab per agent, walking while it works, and a twinkling dithered progress bar ("2 running · 1/3"). It turns green with "Done" when the batch finishes. `×N` opens the panel, `✕` hides the band. With nothing running, it shrinks to a small `🦀 Subagents` button.
+- **Subagents panel**: one row per run with type, model, a background or workflow tag, context fill, tokens and run time. Running rows pulse; finished ones get a check.
+- **Random crabs**: each run rolls its own costume (astronaut, detective, engineer, chef, racer, pirate or plain), accent color and shell color.
+- **Session rail rows**: in the desktop app's Background tasks, each subagent shows as `🦀<prop> description  type · ▰▰▱▱▱ tokens · time`.
+
+`savvy-*` agents are left to [savvy-progress](https://github.com/johnnyvizz/claude-kit/tree/main/plugins/savvy-progress), so nothing is drawn twice.
+
+## Opening the panel
+
+- `/bg-agents` opens or closes it.
+- `/bg-agents widget` asks the app to open it minimized as a widget (desktop apps that support widgets only).
+- The `🦀 Subagents` button above the prompt, or `🦀 Open Subagents panel` in the desktop app's right-click menu.
+
+## Install
+
+At the prompt of a terminal session:
+
+```
+/plugin install bg-agents-ui --marketplace TerryKhok/bg-agents-ui
+```
+
+Answer `y` to add the marketplace, then pick a scope.
+
+From a shell:
+
+```
+claude plugin install bg-agents-ui --marketplace TerryKhok/bg-agents-ui
+```
+
+In the desktop app, where `/plugin` does not run: click + next to the prompt box, then Plugins, Add marketplace with `TerryKhok/bg-agents-ui`, then Add plugin.
+
+## Credits
+
+The pixel crab sprites and the drawing style are adapted from savvy-progress by johnnyvizz (MIT). See [LICENSE](LICENSE).

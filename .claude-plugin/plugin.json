@@ -1,0 +1,6 @@
+{
+  "name": "bg-agents-ui",
+  "version": "0.1.0",
+  "description": "Animated progress band above the prompt and an agents pane (/bg-agents) for Claude Code's default subagents and background tasks, in the savvy-progress style.",
+  "types": "./types/index.d.ts"
+}
