@@ -4,14 +4,14 @@
 
 A Claude Code mod that gives the default subagents and background tasks (Explore, Plan, general-purpose, forks, workflow agents...) a live, animated UI.
 
-<img src="docs/panel.png" alt="The Subagents panel: six finished background agents, each with its own pixel crab, model, context, tokens and time" width="286" align="right">
-
 - **Band above the prompt**: one pixel crab per agent, walking while it works, and a twinkling dithered progress bar ("2 running · 1/3"). It turns green with "Done" when the batch finishes. `×N` opens the panel, `✕` hides the band. With nothing running, it shrinks to a small `🦀 Subagents` button.
 - **Subagents panel**: one row per run with type, model, a background or workflow tag, context fill, tokens and run time. Running rows pulse; finished ones get a check.
 - **Random crabs**: each run rolls its own costume (21 of them, each with its own animated prop), accent color and shell color.
 - **Session rail rows**: in the desktop app's Background tasks, each subagent shows as `🦀<prop> description  type · ▰▰▱▱▱ tokens · time`.
 
 `savvy-*` agents are left to [savvy-progress](https://github.com/johnnyvizz/claude-kit/tree/main/plugins/savvy-progress), so nothing is drawn twice.
+
+<p align="center"><img src="docs/subagents-panel.png" alt="The Subagents panel: six finished background agents, each with its own pixel crab, model, context, tokens and time" width="280"></p>
 
 ## The crabs
 
